@@ -13,9 +13,6 @@ services:
       - ./config/glances.conf:/etc/glances/glances.conf:ro
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - /etc/os-release:/etc/os-release:ro
-      # Host filesystem visibility for accurate disk usage
       - /:/rootfs:ro
       - /sys:/host/sys:ro
       - /proc:/host/proc:ro
-    ports:
-      - "${GLANCES_PORT:-61208}:61208"
